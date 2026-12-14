@@ -2,37 +2,31 @@
 
 
 def read_file(path):
-    # 問題：開檔沒用 with、未處理 FileNotFoundError、未指定 encoding
-    f = open(path)
-    content = f.read()
-    f.close()
-    return content
+    # 問題：未處理 FileNotFoundError、未指定 encoding
+    with open(path) as f:
+        return f.read()
 
 
 def write_file(path, data):
-    # 問題：開檔沒用 with，寫入失敗時檔案不會關閉
-    f = open(path, "w")
-    f.write(data)
-    f.close()
+    with open(path, "w") as f:
+        f.write(data)
 
 
 def append_line(path, line):
-    # 問題：檔案從未關閉（資源洩漏）
-    f = open(path, "a")
-    f.write(line + "\n")
+    with open(path, "a") as f:
+        f.write(line + "\n")
 
 
 def count_lines(path):
-    # 問題：提早 return，檔案沒關閉
-    f = open(path)
-    return len(f.readlines())
+    with open(path) as f:
+        return len(f.readlines())
 
 
 def read_config(path):
     # 問題：吞掉所有例外，錯誤被隱藏
     try:
-        f = open(path)
-        return f.read()
+        with open(path) as f:
+            return f.read()
     except:
         pass
 

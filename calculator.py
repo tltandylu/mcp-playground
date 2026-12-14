@@ -14,12 +14,14 @@ def multiply(a, b):
 
 
 def divide(a, b):
-    # 問題：未處理除以零
+    if b == 0:
+        raise ValueError("除數不可為 0")
     return a / b
 
 
 def average(numbers):
-    # 問題：空清單時會除以零
+    if not numbers:
+        raise ValueError("無法計算空清單的平均值")
     return sum(numbers) / len(numbers)
 
 
